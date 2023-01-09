@@ -1,0 +1,19 @@
+1. PostgreSQL has been chosen as the SQL database for this project.
+
+2. No separate table for valid accounts is maintained as before. The **email** and **password** fields has been included with the **Customer** and **Artist** tables itself. The idea is, while logging in, user will choose any one of the following - either customer or artist. So we can query just one table and get the necessary information. No separate table is required to be maintained.
+
+3. Picture URL will be stored in the database and not the picture itself. The actual picture will be stored in some object storage.
+
+4. A style field has been added in the Artist table. It is intended that this field should not be changed from any client code. The idea is the styles from an artist is determined from the style of arts he/she produces. So, as we are taking in the type of artwork in the artwork table anyways, it is unnecessary to again take in style for this table. Requiring to manually input the style may also create inconsistencies in the data as artist may upload a new style of art but forget to manually update the related style field in the artist table. So, what we are planning is whenever an artwork is uploaded, a SQL function will be triggered which will check whether the type of artwork just uploaded is already present in the 'style' attribute of the respective artist. If yes, fine, if not, add it.
+
+We are storing this data as a JSON document because we cannot store this data in a single table as it would violate 1NF (multiple values of style per artist). We are storing it as a JSONB type because of reasons stated here "https://www.postgresql.org/docs/current/datatype-json.html". We have also stored this information in a separate table. One can say that this is redundant. If we are storing it in another table, it is normalized and we do not need the JSON document in the main table. But the idea is as follows:
+
+A typical user will be coming into the gallery website and can search by type of artwork, or artist. But as I think, people will be comparatively less interested about type of artist. So, the request for some particular type of artwork, or some particular artist will be much more than the requests for artists who draw some particular type of artwork. Every time we display info about an artist, we would have to perform joins on 2 tables when this information is not that important either. So, to reduce the network traffic of joining tables, we have decided to store the style data as a JSON in the main Artist table itself. So whenever query for an artist is made, we do not need to perform any joins.
+
+There might be situations where user might query for artist who creates some particular style of work. For these less frequent situations, we have a separate **Artist_Style** table where all the styles for different artists are stored. Whenever a new artwork is added, the SQL function will also check whether the respective style of artwork is present in this table. If not, it will add the data to this table. If needed to query artists with some particular style, we can use this table and perform a join or some nested query.
+
+5. No need of table **artist_social** as we are not going to query using social media links of any artist. Social media links are only going to appear whenever we are displaying data about artists. This is why we are storing social media data as a JSON data in the main **artist** table. We cannot store it in another form without creating another table as it would violate 1NF.
+
+6. No idea what **artwork_kind** and **customer_kind** is about!
+
+7. Skipping **customer_artist** table for now. If customers favorite artists (or follows them) then this data is stored in this table.
