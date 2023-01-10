@@ -1,4 +1,4 @@
-1. PostgreSQL has been chosen as the SQL database for this project.
+1. We are trying to go for consistency and availability for maintaining most of the data (except reviews). Thus, we are going for SQL database. PostgreSQL has been chosen as the SQL database for this project.
 
 2. No separate table for valid accounts is maintained as before. The **email** and **password** fields has been included with the **Customer** and **Artist** tables itself. The idea is, while logging in, user will choose any one of the following - either customer or artist. So we can query just one table and get the necessary information. No separate table is required to be maintained.
 
@@ -19,3 +19,7 @@ There might be situations where user might query for artist who creates some par
 7. Skipping **customer_artist** table for now. If customers favorite artists (or follows them) then this data is stored in this table.
 
 8. In **transaction** table, **customer_id** and **artist_id** have been indexed. This is because whenever we are searching for a transaction, generally 2 things can happen - either a customer can ask which paintings he/she has bought, or an artist can ask which paintings he/she has sold. In these cases, we are searching by the **customer_id** or the **artist_id**.
+
+9. Create a view joining tables **transaction**, **artwork** and **artist**. This is the one which a customer will query when he/she will be searching for their transactions. The search will be done through the **customer_id** (which is indexed). We will take the purchase date from the **transaction** table, from **artist** table, we will take the name and the picture URL, and from the **artwork** table, we will take the title, price, picture_url, and type.
+
+10. Create a view joining tables **transaction**, **artwork** and **customer**. This is the one which an artist will query when he/she will be searching for their transactions. The search will be done through the **artist_id** (which is indexed). We will take the purchase date from the **transaction** table, name from the **customer** table, and  title, price, picture_url, and type from the **artwork** table.
