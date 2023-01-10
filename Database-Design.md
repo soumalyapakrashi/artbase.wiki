@@ -17,3 +17,5 @@ There might be situations where user might query for artist who creates some par
 6. No idea what **artwork_kind** and **customer_kind** is about!
 
 7. Skipping **customer_artist** table for now. If customers favorite artists (or follows them) then this data is stored in this table.
+
+8. In **transaction** table, **customer_id** and **artist_id** have been indexed. This is because whenever we are searching for a transaction, generally 2 things can happen - either a customer can ask which paintings he/she has bought, or an artist can ask which paintings he/she has sold. In these cases, we are searching by the **customer_id** or the **artist_id**.
