@@ -60,3 +60,4 @@ Additionally, these conventions apply to *feature*, *bug*, *enhancement*, and *d
 2. A corresponding priority should be set in GitHub Projects.
 3. All branches should be merged into the `main` branch with a PR.
 4. Branches to be merged should pass the workflows in GitHub Actions and should be passed by PR reviewers.
+5. Commit messages should follow the convention "**[{issue_number}] {commit_message}**".
